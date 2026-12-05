@@ -10,5 +10,11 @@ const LINE =
 const outDir = "/output";
 const outFile = path.join(outDir, "entry.txt");
 
+// Gate: the entry must be a single non-empty line, 1-280 characters.
+// Rejecting a bad line here keeps a broken entry from ever being written.
+if (LINE.length < 1 || LINE.length > 280 || LINE.trim().length === 0) {
+  throw new Error("entry line must be 1-280 characters and not only whitespace");
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(outFile, LINE, "utf8");
